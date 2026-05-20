@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root,
+html.light {
+  /* Light Mode Values */
+  --bg-page: #fafafa;
+  --bg-card: #ffffff;
+  /* Moved out of dashboard.scss so it scales */
+  --bg-nav: rgba(255, 255, 255, 0.7);
+  --bg-nav-hover: rgba(0, 0, 0, 0.05);
+  --bg-badge: #f4f4f5;
+  --bg-button: #09090b;
+
+  /* border colors */
+  --border-light: rgba(0, 0, 0, 0.06);
+  --border-badge: rgba(0, 0, 0, 0.04);
+
+  /* text colors */
+  --text-main: #09090b;
+  --text-muted: #71717a;
+  --text-disabled: #a1a1aa;
+  --text-inverse: #ffffff;
+
+  color-scheme: light;
+}
+
+/* Global Dark Mode Override Class */
+html.dark {
+  --bg-page: #09090b;
+  --bg-card: #18181b;
+  --bg-nav: rgba(24, 24, 27, 0.7);
+  --bg-nav-hover: rgba(255, 255, 255, 0.08);
+  --bg-badge: #27272a;
+  --bg-button: #ffffff;
+
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-badge: rgba(255, 255, 255, 0.05);
+
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-disabled: #52525b;
+  --text-inverse: #09090b;
+
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  /* Fallback */
+  min-height: 200vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* Makes theme swap look fluid */
+}

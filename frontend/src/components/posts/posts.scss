@@ -1,0 +1,471 @@
+/* --- Posts Feed Styling --- */
+.feed-container {
+  max-width: 900px;
+  margin: 6rem auto 4rem auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .header-info {
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  }
+
+  .compose-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+  }
+}
+
+/* --- Inline Compose Form Card --- */
+.compose-card {
+  margin-bottom: 2.5rem;
+  animation: slideDown 0.3s ease-out;
+  border: 1px solid var(--border-light);
+
+  .card-header {
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 1rem;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Posts Grid & List --- */
+.posts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.post-card {
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .post-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .post-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-left: 0.25rem;
+    }
+  }
+
+  .post-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .post-content {
+    margin-bottom: 1rem;
+
+    .post-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .post-desc {
+      font-size: 0.925rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      opacity: 0.85;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+    }
+  }
+
+  .post-media {
+    margin-bottom: 1.25rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    background: var(--bg-page);
+    position: relative;
+    aspect-ratio: 16/9;
+
+    .thumbnail-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover .thumbnail-img {
+      transform: scale(1.02);
+    }
+
+    .scene-overlay-btn {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.2s;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.9);
+      }
+    }
+  }
+
+  .post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+/* --- Tag Capsules --- */
+.tag-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  background: var(--bg-badge);
+  border: 1px solid var(--border-badge);
+  color: var(--text-muted);
+  border-radius: 100px;
+  text-transform: lowercase;
+
+  &::before {
+    content: "#";
+    opacity: 0.7;
+    margin-right: 1px;
+  }
+}
+
+/* --- Interactive Embed Drawer/Modal --- */
+.embed-container {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  margin-bottom: 1rem;
+  background: #000;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+/* --- Prompt Card --- */
+.prompt-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-light);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+
+  h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .prompt-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+
+  svg {
+    opacity: 0.3;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+  }
+}
+
+/* --- Feed Mode Tabs --- */
+.feed-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 30px;
+  margin-bottom: 2rem;
+  width: fit-content;
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    svg {
+      opacity: 0.7;
+    }
+
+    &:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &.active {
+      color: #ffffff;
+      background: var(--btn-primary-bg, #6366f1);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+  }
+}
+
+/* --- Social Action Bars --- */
+.post-social-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-light);
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+
+    svg {
+      transition: transform 0.2s, fill 0.2s;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+
+      svg {
+        transform: scale(1.1);
+      }
+    }
+
+    &:active svg {
+      transform: scale(0.9);
+    }
+
+    &.btn-like.active {
+      color: #f43f5e;
+      svg {
+        fill: #f43f5e;
+        stroke: #f43f5e;
+      }
+    }
+
+    &.btn-save.active {
+      color: #3b82f6;
+      svg {
+        fill: #3b82f6;
+        stroke: #3b82f6;
+      }
+    }
+
+    &.btn-skip {
+      margin-left: auto;
+      &:hover {
+        color: #ef4444;
+        background: rgba(239, 68, 68, 0.08);
+      }
+    }
+  }
+}
+
+/* --- Follow Buttons --- */
+.btn-follow {
+  background: transparent;
+  border: 1px solid var(--border-badge);
+  color: var(--text-main);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: var(--text-main);
+    color: var(--bg-card);
+    border-color: var(--text-main);
+  }
+
+  &.following {
+    background: var(--bg-badge);
+    color: var(--text-muted);
+    border-color: var(--border-light);
+
+    &:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.2);
+      content: "Unfollow";
+    }
+  }
+}
+
+.self-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+/* --- Post Skip Transition --- */
+.post-card {
+  transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease, margin 0.4s ease, padding 0.4s ease;
+  overflow: hidden;
+
+  &.anim-skip {
+    opacity: 0;
+    transform: translateX(-50px) scale(0.95);
+    max-height: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border: none !important;
+  }
+}
+
+/* --- Active Search/Filter Banner --- */
+.search-active-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+
+  strong {
+    color: var(--text-main);
+  }
+
+  .btn-clear-search {
+    background: var(--bg-badge);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: var(--text-main);
+      color: var(--bg-card);
+      border-color: var(--text-main);
+    }
+  }
+}
+
+

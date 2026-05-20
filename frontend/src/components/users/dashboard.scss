@@ -1,0 +1,386 @@
+/* --- Layout Constraints --- */
+.page-container {
+  max-width: 640px;
+  margin: 6rem auto 4rem auto; /* Pushed down to account for floating navbar */
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.ui-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.02),
+    0 2px 4px -2px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.card-header,
+.list-header {
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 0 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* --- Form Styles --- */
+.modern-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-main);
+
+    .optional {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.75rem;
+      margin-left: 0.25rem;
+    }
+  }
+
+  input {
+    width: 100%;
+    padding: 0.65rem 0.875rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    outline: none;
+    transition:
+      border 0.2s,
+      box-shadow 0.2s;
+
+    &::placeholder {
+      color: var(--text-disabled);
+    }
+
+    &:focus {
+      border: var(--text-muted);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+  }
+}
+
+/* --- Buttons --- */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--bg-button);
+  color: var(--text-inverse);
+  border: 1px solid var(--bg-button);
+
+  &:hover:not(:disabled) {
+    background: #27272a;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+
+  &:hover:not(:disabled) {
+    background: var(--bg-nav-hover);
+  }
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+
+  &:hover {
+    color: var(--text-main);
+    background: var(--bg-badge);
+  }
+}
+
+/* --- List/Directory Styles --- */
+.modern-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.15s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: var(--bg-page); /* Subtle hover effect */
+  }
+}
+
+.user-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar,
+.avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatar-fallback {
+  background: var(--bg-badge);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border-light);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+
+  .username {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .email {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+}
+
+/* --- States (Alerts, Success, Loading) --- */
+.state-message {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+
+  &.error {
+    color: #ef4444; /* Standard subtle red for errors */
+  }
+}
+
+.alert-error {
+  margin: 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.success-card {
+  text-align: center;
+  padding: 3rem 1.5rem;
+
+  .success-icon {
+    width: 48px;
+    height: 48px;
+    background: #ecfdf5;
+    color: #10b981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem auto;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+  }
+
+  .user-summary {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    font-size: 0.875rem;
+
+    p {
+      margin: 0.25rem 0;
+      color: var(--text-muted);
+    }
+    strong {
+      color: var(--text-main);
+    }
+  }
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px); /* Adds a nice modern blur to the background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Ensures it floats above everything else */
+  padding: 1.5rem;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  animation: modalFadeIn 0.2s ease-out;
+
+  .modal-body {
+    padding: 0 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-main);
+    line-height: 1.5;
+
+    strong {
+      color: #ef4444; /* Highlights the username in red */
+    }
+  }
+
+  .form-actions {
+    padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    background: var(--bg-page); /* Slight contrast for the footer */
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Danger Button Styles --- */
+.btn-primary.btn-danger {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: #dc2626;
+  }
+}
+
+.btn-icon-danger {
+  &:hover {
+    color: #b91c1c;
+    background: #fef2f2;
+  }
+}
+
+/* --- Authentication Helper Layout Styles --- */
+.auth-alert {
+  margin-bottom: 1rem;
+}
+
+.auth-actions {
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1rem !important;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.auth-switch-text {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.auth-switch-link {
+  color: var(--text-main);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
